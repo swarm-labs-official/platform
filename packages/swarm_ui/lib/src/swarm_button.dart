@@ -154,7 +154,7 @@ class SwarmButton extends StatelessWidget {
           leadingIcon: leadingIcon,
           trailingIcon: trailingIcon,
         ),
-      SwarmButtonVariant.secondary => _OutlinedSwarmButton(
+      SwarmButtonVariant.secondary => _StrokeOrGhostButton(
           label: label,
           onPressed: _isDisabled ? null : onPressed,
           height: _height,
@@ -163,10 +163,11 @@ class SwarmButton extends StatelessWidget {
           padding: _padding,
           loading: loading,
           color: colorScheme.primary,
+          outlined: true,
           leadingIcon: leadingIcon,
           trailingIcon: trailingIcon,
         ),
-      SwarmButtonVariant.ghost => _GhostSwarmButton(
+      SwarmButtonVariant.ghost => _StrokeOrGhostButton(
           label: label,
           onPressed: _isDisabled ? null : onPressed,
           height: _height,
@@ -175,6 +176,7 @@ class SwarmButton extends StatelessWidget {
           padding: _padding,
           loading: loading,
           color: colorScheme.primary,
+          outlined: false,
           leadingIcon: leadingIcon,
           trailingIcon: trailingIcon,
         ),
@@ -244,8 +246,14 @@ class _ElevatedSwarmButton extends StatelessWidget {
   }
 }
 
-class _OutlinedSwarmButton extends StatelessWidget {
-  const _OutlinedSwarmButton({
+/// Unified implementation for [SwarmButtonVariant.secondary] (outlined) and
+/// [SwarmButtonVariant.ghost] (text-only). Both variants share identical
+/// constructor parameters and differ only in whether a border is drawn.
+///
+/// Set [outlined] to `true` for the secondary (outlined) style, or `false`
+/// for the ghost (borderless text) style.
+class _StrokeOrGhostButton extends StatelessWidget {
+  const _StrokeOrGhostButton({
     required this.label,
     required this.onPressed,
     required this.height,
@@ -254,6 +262,7 @@ class _OutlinedSwarmButton extends StatelessWidget {
     required this.padding,
     required this.loading,
     required this.color,
+    required this.outlined,
     this.leadingIcon,
     this.trailingIcon,
   });
@@ -266,87 +275,49 @@ class _OutlinedSwarmButton extends StatelessWidget {
   final EdgeInsets padding;
   final bool loading;
   final Color color;
+
+  /// When `true`, renders as [OutlinedButton] with a border stroke.
+  /// When `false`, renders as [TextButton] with no background or border.
+  final bool outlined;
+
   final Widget? leadingIcon;
   final Widget? trailingIcon;
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: color,
-          disabledForegroundColor: color.withAlpha(100),
-          side: BorderSide(color: color),
-          padding: padding,
-          shape: RoundedRectangleBorder(
-            borderRadius: SwarmRadius.asMd(),
-          ),
-        ),
-        child: _ButtonContent(
-          label: label,
-          loading: loading,
-          fontSize: fontSize,
-          iconSize: iconSize,
-          color: color,
-          leadingIcon: leadingIcon,
-          trailingIcon: trailingIcon,
-        ),
-      ),
+  ButtonStyle get _style {
+    final shape = RoundedRectangleBorder(borderRadius: SwarmRadius.asMd());
+    if (outlined) {
+      return OutlinedButton.styleFrom(
+        foregroundColor: color,
+        disabledForegroundColor: color.withAlpha(100),
+        side: BorderSide(color: color),
+        padding: padding,
+        shape: shape,
+      );
+    }
+    return TextButton.styleFrom(
+      foregroundColor: color,
+      disabledForegroundColor: color.withAlpha(100),
+      padding: padding,
+      shape: shape,
     );
   }
-}
-
-class _GhostSwarmButton extends StatelessWidget {
-  const _GhostSwarmButton({
-    required this.label,
-    required this.onPressed,
-    required this.height,
-    required this.fontSize,
-    required this.iconSize,
-    required this.padding,
-    required this.loading,
-    required this.color,
-    this.leadingIcon,
-    this.trailingIcon,
-  });
-
-  final String label;
-  final VoidCallback? onPressed;
-  final double height;
-  final double fontSize;
-  final double iconSize;
-  final EdgeInsets padding;
-  final bool loading;
-  final Color color;
-  final Widget? leadingIcon;
-  final Widget? trailingIcon;
 
   @override
   Widget build(BuildContext context) {
+    final content = _ButtonContent(
+      label: label,
+      loading: loading,
+      fontSize: fontSize,
+      iconSize: iconSize,
+      color: color,
+      leadingIcon: leadingIcon,
+      trailingIcon: trailingIcon,
+    );
     return SizedBox(
       height: height,
-      child: TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          foregroundColor: color,
-          disabledForegroundColor: color.withAlpha(100),
-          padding: padding,
-          shape: RoundedRectangleBorder(
-            borderRadius: SwarmRadius.asMd(),
-          ),
-        ),
-        child: _ButtonContent(
-          label: label,
-          loading: loading,
-          fontSize: fontSize,
-          iconSize: iconSize,
-          color: color,
-          leadingIcon: leadingIcon,
-          trailingIcon: trailingIcon,
-        ),
-      ),
+      child: outlined
+          ? OutlinedButton(onPressed: onPressed, style: _style, child: content)
+          : TextButton(onPressed: onPressed, style: _style, child: content),
     );
   }
 }
