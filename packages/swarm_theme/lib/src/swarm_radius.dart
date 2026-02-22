@@ -2,49 +2,83 @@ import 'package:flutter/material.dart';
 
 /// Swarm Platform border-radius tokens.
 ///
-/// Use these for consistent rounded corners across all widgets.
+/// ## Design rationale (Noa, Platform Designer)
+///
+/// Previous values (4/8/16/999) were too sharp for the Swarm personality.
+/// Swarm is rounded, friendly, and modern — not flat and angular.
+///
+/// Updated values: 8/12/20/999. Every surface is now noticeably rounded.
+/// Buttons use [full] (pill shape). Cards and inputs use [md]. Modals use [lg].
 ///
 /// ```dart
-/// Container(
-///   decoration: BoxDecoration(
-///     borderRadius: SwarmRadius.asMd(),
-///   ),
-/// )
+/// // Card
+/// Container(decoration: BoxDecoration(borderRadius: SwarmRadius.asMd()))
+///
+/// // Pill button
+/// RoundedRectangleBorder(borderRadius: SwarmRadius.asFull())
+///
+/// // Modal / bottom sheet
+/// RoundedRectangleBorder(borderRadius: BorderRadius.vertical(
+///   top: SwarmRadius.radiusLg,
+/// ))
 /// ```
 abstract final class SwarmRadius {
-  /// Small radius — 4 px.
-  static const double sm = 4;
+  /// Small radius — **8px**. Compact chips, small inputs, tag badges.
+  static const double sm = 8;
 
-  /// Medium radius — 8 px.
-  static const double md = 8;
+  /// Medium radius — **12px**. Cards, standard buttons, text fields.
+  ///
+  /// This is the most-used radius in the system.
+  static const double md = 12;
 
-  /// Large radius — 16 px.
-  static const double lg = 16;
+  /// Large radius — **20px**. Modals, bottom sheets, large cards.
+  static const double lg = 20;
 
-  /// Full / pill radius — 999 px (effectively circular for any height).
+  /// Full / pill radius — **999px**.
+  ///
+  /// Use for: primary buttons, floating action buttons, avatar containers,
+  /// count badges, status indicators. Creates a true pill shape on any height.
   static const double full = 999;
 
-  /// Returns [BorderRadius.circular] with [sm].
+  // ── BorderRadius helpers ───────────────────────────────────────────────────
+
+  /// Returns [BorderRadius.circular] with [sm] (8px).
   static BorderRadius asSm() => BorderRadius.circular(sm);
 
-  /// Returns [BorderRadius.circular] with [md].
+  /// Returns [BorderRadius.circular] with [md] (12px).
   static BorderRadius asMd() => BorderRadius.circular(md);
 
-  /// Returns [BorderRadius.circular] with [lg].
+  /// Returns [BorderRadius.circular] with [lg] (20px).
   static BorderRadius asLg() => BorderRadius.circular(lg);
 
-  /// Returns [BorderRadius.circular] with [full].
+  /// Returns [BorderRadius.circular] with [full] (999px) — pill shape.
   static BorderRadius asFull() => BorderRadius.circular(full);
 
-  /// Returns [Radius.circular] with [sm].
+  /// Returns [BorderRadius.vertical] with [top: lg] — for bottom sheets.
+  ///
+  /// ```dart
+  /// showModalBottomSheet(
+  ///   shape: const RoundedRectangleBorder(
+  ///     borderRadius: SwarmRadius.topLg,
+  ///   ),
+  ///   ...
+  /// )
+  /// ```
+  static const BorderRadius topLg = BorderRadius.vertical(
+    top: Radius.circular(lg),
+  );
+
+  // ── Radius constants ───────────────────────────────────────────────────────
+
+  /// [Radius.circular] with [sm] (8px).
   static const Radius radiusSm = Radius.circular(sm);
 
-  /// Returns [Radius.circular] with [md].
+  /// [Radius.circular] with [md] (12px).
   static const Radius radiusMd = Radius.circular(md);
 
-  /// Returns [Radius.circular] with [lg].
+  /// [Radius.circular] with [lg] (20px).
   static const Radius radiusLg = Radius.circular(lg);
 
-  /// Returns [Radius.circular] with [full].
+  /// [Radius.circular] with [full] (999px).
   static const Radius radiusFull = Radius.circular(full);
 }
