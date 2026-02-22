@@ -16,7 +16,7 @@ dependencies:
     path: ../../packages/swarm_theme
   swarm_ui:
     path: ../../packages/swarm_ui
-  shared_preferences: ^2.3.0
+  shared_preferences: ^2.5.4
 
 dev_dependencies:
   flutter_test:
