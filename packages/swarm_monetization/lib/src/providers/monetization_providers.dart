@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:swarm_core/swarm_core.dart';
 
-import '../domain/entitlement.dart';
-import '../domain/revenue_cat_service.dart';
-import '../usecases/check_access_usecase.dart';
+import 'package:swarm_monetization/src/domain/entitlement.dart';
+import 'package:swarm_monetization/src/domain/revenue_cat_service.dart';
+import 'package:swarm_monetization/src/usecases/check_access_usecase.dart';
 
 /// Provider for active [Entitlement]s.
 ///

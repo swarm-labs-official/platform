@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:swarm_theme/swarm_theme.dart';
 import 'package:swarm_ui/swarm_ui.dart';
 
-import '../domain/premium_feature.dart';
+import 'package:swarm_monetization/src/domain/premium_feature.dart';
 
 /// Full-screen paywall shown when a user tries to access a
 /// [PremiumFeature] without an active entitlement.

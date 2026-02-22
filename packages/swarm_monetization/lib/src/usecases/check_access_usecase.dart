@@ -1,7 +1,7 @@
 import 'package:swarm_core/swarm_core.dart';
 
-import '../domain/premium_feature.dart';
-import '../domain/revenue_cat_service.dart';
+import 'package:swarm_monetization/src/domain/premium_feature.dart';
+import 'package:swarm_monetization/src/domain/revenue_cat_service.dart';
 
 /// Use case that checks whether the current user can access a
 /// [PremiumFeature].

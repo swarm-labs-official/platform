@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:swarm_ui/swarm_ui.dart';
 
-import '../domain/premium_feature.dart';
-import '../providers/monetization_providers.dart';
-import 'paywall_screen.dart';
+import 'package:swarm_monetization/src/domain/premium_feature.dart';
+import 'package:swarm_monetization/src/presentation/paywall_screen.dart';
+import 'package:swarm_monetization/src/providers/monetization_providers.dart';
 
 /// Widget that gates [child] behind a [PremiumFeature] entitlement check.
 ///
