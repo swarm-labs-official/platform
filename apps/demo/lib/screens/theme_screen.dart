@@ -161,7 +161,7 @@ class _NeutralScale extends StatelessWidget {
 class _TypographyScale extends StatelessWidget {
   const _TypographyScale();
 
-  static const List<(String, TextStyle)> _styles = [
+  static final List<(String, TextStyle)> _styles = [
     ('Display Large', SwarmTypography.displayLarge),
     ('Display Medium', SwarmTypography.displayMedium),
     ('Display Small', SwarmTypography.displaySmall),
