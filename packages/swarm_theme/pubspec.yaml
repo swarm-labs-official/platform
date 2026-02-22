@@ -1,6 +1,8 @@
 name: swarm_theme
-description: Swarm Platform design tokens — colors, typography, spacing, shadows, and ThemeData.
-version: 0.1.0
+description: >
+  Swarm Platform design system — Violet+Amber identity, Nunito typography,
+  warm neutrals, generous radius tokens, and production-grade ThemeData.
+version: 0.2.0
 publish_to: none
 
 environment:
@@ -10,6 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  google_fonts: ^6.2.1
 
 dev_dependencies:
   flutter_test:
