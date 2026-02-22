@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' as rc;
 import 'package:swarm_core/swarm_core.dart';
 
-import 'entitlement.dart';
-import 'premium_feature.dart';
+import 'package:swarm_monetization/src/domain/entitlement.dart';
+import 'package:swarm_monetization/src/domain/premium_feature.dart';
 
 /// Thin wrapper around RevenueCat's [rc.Purchases] SDK.
 ///
