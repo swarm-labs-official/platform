@@ -70,7 +70,7 @@ class PaywallScreen extends ConsumerWidget {
                 try {
                   await revenueCat.purchase('premium_monthly');
                   if (context.mounted) Navigator.of(context).pop(true);
-                } catch (_) {
+                } on Exception catch (_) {
                   // Purchase failed or cancelled — stay on screen.
                 }
               },
