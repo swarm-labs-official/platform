@@ -346,8 +346,7 @@ class _ColorSwatch extends StatelessWidget {
     // Calculate luminance for foreground color choice.
     final luminance = color.computeLuminance();
     final fg = luminance > 0.4 ? Colors.black87 : Colors.white;
-    final hex =
-        '#${color.value.toRadixString(16).substring(2).toUpperCase()}';
+    final hex = '#${color.value.toRadixString(16).substring(2).toUpperCase()}';
 
     return Container(
       width: 100,

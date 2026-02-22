@@ -30,8 +30,7 @@ class LoggingInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final buffer = StringBuffer()
-      ..write('→ ${options.method} ${options.uri}');
+    final buffer = StringBuffer()..write('→ ${options.method} ${options.uri}');
     if (logRequestBody && options.data != null) {
       buffer.write('\n  body: ${options.data}');
     }

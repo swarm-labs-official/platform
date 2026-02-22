@@ -242,8 +242,9 @@ void main() {
 
   group('SwarmBaseRepository.get', () {
     test('returns Ok with parsed entity on 200', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>('/users/1',
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -256,8 +257,9 @@ void main() {
     });
 
     test('returns Err on DioException', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenThrow(
+      when(() => mockDio.get<dynamic>('/users/1',
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenThrow(
         DioException(
           requestOptions: _opts('/users/1'),
           type: DioExceptionType.connectionError,
@@ -269,8 +271,9 @@ void main() {
     });
 
     test('returns Err when response is not a JSON object', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>('/users/1',
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -285,8 +288,9 @@ void main() {
 
   group('SwarmBaseRepository.getList', () {
     test('returns Ok with list on 200', () async {
-      when(() => mockDio.get<dynamic>('/users', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>('/users',
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 200,
@@ -303,8 +307,9 @@ void main() {
     });
 
     test('returns Err when body is not a list', () async {
-      when(() => mockDio.get<dynamic>('/users', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>('/users',
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 200,
@@ -317,8 +322,10 @@ void main() {
 
   group('SwarmBaseRepository.post', () {
     test('returns Ok with created entity', () async {
-      when(() => mockDio.post<dynamic>('/users', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.post<dynamic>('/users',
+          data: any(named: 'data'),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 201,
@@ -333,8 +340,10 @@ void main() {
 
   group('SwarmBaseRepository.put', () {
     test('returns Ok with updated entity', () async {
-      when(() => mockDio.put<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.put<dynamic>('/users/1',
+          data: any(named: 'data'),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -349,8 +358,10 @@ void main() {
 
   group('SwarmBaseRepository.delete', () {
     test('returns Ok(null) on successful delete', () async {
-      when(() => mockDio.delete<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.delete<dynamic>('/users/1',
+          data: any(named: 'data'),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 204,
@@ -361,8 +372,10 @@ void main() {
     });
 
     test('returns Err on delete DioException', () async {
-      when(() => mockDio.delete<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenThrow(
+      when(() => mockDio.delete<dynamic>('/users/1',
+          data: any(named: 'data'),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'))).thenThrow(
         DioException(
           requestOptions: _opts('/users/1'),
           type: DioExceptionType.badResponse,

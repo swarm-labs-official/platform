@@ -155,7 +155,8 @@ abstract class SwarmBaseRepository {
     } on DioException catch (e) {
       return Err(NetworkExceptionMapper.fromDioException(e));
     } catch (e) {
-      return Err(AppException('Unexpected error during DELETE $path', cause: e));
+      return Err(
+          AppException('Unexpected error during DELETE $path', cause: e));
     }
   }
 

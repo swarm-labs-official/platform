@@ -119,8 +119,7 @@ class SwarmBadge extends StatelessWidget {
       );
     }
 
-    final badgeColor =
-        color ?? Theme.of(context).colorScheme.primary;
+    final badgeColor = color ?? Theme.of(context).colorScheme.primary;
 
     return Container(
       constraints: const BoxConstraints(minWidth: 18, minHeight: 18),

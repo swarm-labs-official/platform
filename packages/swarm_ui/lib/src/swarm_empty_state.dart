@@ -52,8 +52,7 @@ class SwarmEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final effectiveIconColor =
-        iconColor ?? theme.colorScheme.outline;
+    final effectiveIconColor = iconColor ?? theme.colorScheme.outline;
 
     return Center(
       child: Padding(

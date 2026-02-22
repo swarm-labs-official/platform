@@ -33,8 +33,7 @@ abstract final class AppLogger {
   /// ```
   static LogLevel minimumLevel = LogLevel.debug;
 
-  static bool _shouldLog(LogLevel level) =>
-      level.index >= minimumLevel.index;
+  static bool _shouldLog(LogLevel level) => level.index >= minimumLevel.index;
 
   static String _prefix(LogLevel level) => switch (level) {
         LogLevel.debug => '🔍 DEBUG',
@@ -55,7 +54,8 @@ abstract final class AppLogger {
     Object? error,
     StackTrace? stackTrace,
   }) =>
-      _log(LogLevel.debug, message, name: name, error: error, stackTrace: stackTrace);
+      _log(LogLevel.debug, message,
+          name: name, error: error, stackTrace: stackTrace);
 
   /// Logs an info-level message.
   static void info(
@@ -64,7 +64,8 @@ abstract final class AppLogger {
     Object? error,
     StackTrace? stackTrace,
   }) =>
-      _log(LogLevel.info, message, name: name, error: error, stackTrace: stackTrace);
+      _log(LogLevel.info, message,
+          name: name, error: error, stackTrace: stackTrace);
 
   /// Logs a warning-level message.
   static void warn(
@@ -73,7 +74,8 @@ abstract final class AppLogger {
     Object? error,
     StackTrace? stackTrace,
   }) =>
-      _log(LogLevel.warn, message, name: name, error: error, stackTrace: stackTrace);
+      _log(LogLevel.warn, message,
+          name: name, error: error, stackTrace: stackTrace);
 
   /// Logs an error-level message.
   static void error(
@@ -82,7 +84,8 @@ abstract final class AppLogger {
     Object? error,
     StackTrace? stackTrace,
   }) =>
-      _log(LogLevel.error, message, name: name, error: error, stackTrace: stackTrace);
+      _log(LogLevel.error, message,
+          name: name, error: error, stackTrace: stackTrace);
 
   static void _log(
     LogLevel level,

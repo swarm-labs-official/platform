@@ -51,8 +51,7 @@ class RetryInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    final retryCount =
-        (err.requestOptions.extra[_retryCountKey] as int?) ?? 0;
+    final retryCount = (err.requestOptions.extra[_retryCountKey] as int?) ?? 0;
 
     if (!_shouldRetry(err) || retryCount >= maxRetries) {
       handler.next(err);

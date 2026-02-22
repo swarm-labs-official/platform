@@ -101,8 +101,7 @@ abstract final class SwarmAnalytics {
         AnalyticsEvent.screenViewed,
         params: {
           AnalyticsParam.screenName: screenName,
-          if (screenClass != null)
-            AnalyticsParam.screenClass: screenClass,
+          if (screenClass != null) AnalyticsParam.screenClass: screenClass,
         },
       );
 

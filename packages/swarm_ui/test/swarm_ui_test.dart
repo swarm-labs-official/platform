@@ -104,7 +104,8 @@ void main() {
       expect(find.byType(TextButton), findsOneWidget);
     });
 
-    testWidgets('destructive variant renders an ElevatedButton', (tester) async {
+    testWidgets('destructive variant renders an ElevatedButton',
+        (tester) async {
       await tester.pumpWidget(
         _wrap(
           SwarmButton(
