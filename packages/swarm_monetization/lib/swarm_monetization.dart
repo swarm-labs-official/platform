@@ -30,8 +30,9 @@ library swarm_monetization;
 
 export 'src/domain/entitlement.dart';
 export 'src/domain/premium_feature.dart';
-export 'src/domain/revenue_cat_service.dart';
-export 'src/presentation/paywall_screen.dart';
-export 'src/presentation/premium_gate.dart';
-export 'src/providers/monetization_providers.dart';
-export 'src/usecases/check_access_usecase.dart';
+// TODO: add exports once these files are implemented:
+//   src/domain/revenue_cat_service.dart
+//   src/presentation/paywall_screen.dart
+//   src/presentation/premium_gate.dart
+//   src/providers/monetization_providers.dart
+//   src/usecases/check_access_usecase.dart

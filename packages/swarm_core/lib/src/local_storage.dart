@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:swarm_core/src/app_logger.dart';
-import 'package:swarm_core/src/result.dart';
+
+import 'app_logger.dart';
+import 'result.dart';
 
 /// Typed wrapper around [SharedPreferences].
 ///
