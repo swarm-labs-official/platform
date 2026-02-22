@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'swarm_colors.dart';
-import 'swarm_radius.dart';
-import 'swarm_spacing.dart';
-import 'swarm_typography.dart';
+import 'package:swarm_theme/src/swarm_colors.dart';
+import 'package:swarm_theme/src/swarm_radius.dart';
+import 'package:swarm_theme/src/swarm_spacing.dart';
+import 'package:swarm_theme/src/swarm_typography.dart';
 
 /// Swarm Platform theme factory.
 ///
@@ -23,9 +23,8 @@ abstract final class SwarmTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      colorScheme: ColorScheme.light(
+      colorScheme: const ColorScheme.light(
         primary: primarySwatch,
-        onPrimary: Colors.white,
         primaryContainer: SwarmColors.primaryLight,
         onPrimaryContainer: SwarmColors.primaryDark,
         secondary: SwarmColors.secondary,
@@ -33,9 +32,7 @@ abstract final class SwarmTheme {
         secondaryContainer: SwarmColors.secondaryLight,
         onSecondaryContainer: SwarmColors.secondaryDark,
         error: SwarmColors.error,
-        onError: Colors.white,
         errorContainer: SwarmColors.errorLight,
-        surface: SwarmColors.surfaceLight,
         onSurface: SwarmColors.neutral900,
         onSurfaceVariant: SwarmColors.neutral600,
         outline: SwarmColors.neutral300,
@@ -114,7 +111,7 @@ abstract final class SwarmTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      colorScheme: ColorScheme.dark(
+      colorScheme: const ColorScheme.dark(
         primary: SwarmColors.primaryLight,
         onPrimary: SwarmColors.neutral900,
         primaryContainer: SwarmColors.primaryDark,
