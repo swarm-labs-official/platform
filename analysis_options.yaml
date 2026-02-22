@@ -13,3 +13,9 @@ linter:
   rules:
     # Allow TODO comments during initial build phase
     todo: false
+    # dart format already enforces 80-char limit for code lines;
+    # comment/string lines are exempt by design.
+    lines_longer_than_80_chars: false
+    # Cross-package dartdoc references are not resolvable without importing
+    # the referenced package — too noisy to enforce at monorepo root.
+    comment_references: false
