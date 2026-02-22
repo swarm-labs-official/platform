@@ -1,0 +1,8 @@
+# melos_managed_dependency_overrides: swarm_core,swarm_theme,swarm_ui
+dependency_overrides:
+  swarm_core:
+    path: ../../packages/swarm_core
+  swarm_theme:
+    path: ../../packages/swarm_theme
+  swarm_ui:
+    path: ../../packages/swarm_ui

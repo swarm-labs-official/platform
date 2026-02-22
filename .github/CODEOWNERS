@@ -1,0 +1,22 @@
+# CODEOWNERS — Swarm Platform
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default: all engineers review everything
+*                                   @swarm-labs-official/engineers
+
+# Architect owns all structural/config files
+/melos.yaml                         @vera-swarm
+/pubspec.yaml                       @vera-swarm
+/analysis_options.yaml              @vera-swarm
+/.github/                           @vera-swarm @cole-swarm
+
+# DevOps owns CI/CD
+/.github/workflows/                 @cole-swarm
+
+# Packages
+/packages/swarm_theme/              @finn-swarm
+/packages/swarm_core/               @raye-swarm
+/packages/swarm_ui/                 @finn-swarm @raye-swarm
+
+# Demo app
+/apps/demo/                         @finn-swarm @raye-swarm

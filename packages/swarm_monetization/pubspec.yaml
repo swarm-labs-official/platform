@@ -1,0 +1,31 @@
+name: swarm_monetization
+description: >
+  Swarm Platform monetization layer — RevenueCat integration, Entitlement entity,
+  CheckAccessUseCase, PaywallScreen, and PremiumGate widget.
+  Any app that needs subscriptions adds this one dependency.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  purchases_flutter: ^8.0.0
+  swarm_analytics:
+    path: ../swarm_analytics
+  swarm_core:
+    path: ../swarm_core
+  swarm_theme:
+    path: ../swarm_theme
+  swarm_ui:
+    path: ../swarm_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^6.0.0

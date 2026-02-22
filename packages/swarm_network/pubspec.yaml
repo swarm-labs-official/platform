@@ -1,0 +1,23 @@
+name: swarm_network
+description: >
+  Swarm Platform networking layer — Dio client factory, standard interceptors,
+  typed ApiResponse, error mapping, and base repository class.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.8.0
+  swarm_core:
+    path: ../swarm_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  very_good_analysis: ^6.0.0

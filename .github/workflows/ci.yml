@@ -1,0 +1,131 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+env:
+  FLUTTER_VERSION: '3.27.4'
+
+jobs:
+  format:
+    name: format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+  analyze:
+    name: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Analyze
+        run: dart analyze --fatal-infos
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Run tests
+        run: dart pub global run melos run test
+
+  test-demo:
+    name: test-demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Run demo app tests
+        run: flutter test apps/demo/
+
+  build-android:
+    name: build-android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Build Android APK (release)
+        run: flutter build apk --release
+        working-directory: apps/demo
+
+  build-ios:
+    name: build-ios
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: dart pub get
+      - name: Install melos
+        run: dart pub global activate melos
+      - name: Bootstrap melos
+        run: dart pub global run melos bootstrap
+      - name: Build iOS (release, no codesign)
+        run: flutter build ios --release --no-codesign
+        working-directory: apps/demo

@@ -1,0 +1,30 @@
+name: swarm_platform
+
+packages:
+  - packages/**
+  - apps/**
+
+scripts:
+  test:
+    run: melos exec --dir-exists=test -- flutter test --coverage
+    description: Run all tests with coverage
+
+  analyze:
+    run: melos exec -- flutter analyze
+    description: Analyze all packages
+
+  format:
+    run: melos exec -- dart format --set-exit-if-changed .
+    description: Check formatting
+
+  format:fix:
+    run: melos exec -- dart format .
+    description: Auto-fix formatting
+
+  lint:
+    run: melos run analyze
+    description: Alias for analyze
+
+  clean:
+    run: melos exec -- flutter clean
+    description: Clean all packages

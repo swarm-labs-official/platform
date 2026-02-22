@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/apps/demo/melos_demo.iml" filepath="$PROJECT_DIR$/apps/demo/melos_demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/packages/swarm_core/melos_swarm_core.iml" filepath="$PROJECT_DIR$/packages/swarm_core/melos_swarm_core.iml" />
+      <module fileurl="file://$PROJECT_DIR$/packages/swarm_theme/melos_swarm_theme.iml" filepath="$PROJECT_DIR$/packages/swarm_theme/melos_swarm_theme.iml" />
+      <module fileurl="file://$PROJECT_DIR$/packages/swarm_ui/melos_swarm_ui.iml" filepath="$PROJECT_DIR$/packages/swarm_ui/melos_swarm_ui.iml" />
+      <module fileurl="file://$PROJECT_DIR$/melos_swarm_platform.iml" filepath="$PROJECT_DIR$/melos_swarm_platform.iml" />
+    </modules>
+  </component>
+</project>

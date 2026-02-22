@@ -1,0 +1,9 @@
+name: swarm_platform_root
+description: Swarm Platform monorepo root — workspace definition only.
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  melos: ^6.1.0
