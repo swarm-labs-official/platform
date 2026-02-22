@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:swarm_theme/swarm_theme.dart';
+import 'package:swarm_ui/src/swarm_button.dart' show SwarmButton;
+import 'package:swarm_ui/swarm_ui.dart' show SwarmButton;
 
 /// Swarm Platform empty-state component.
 ///

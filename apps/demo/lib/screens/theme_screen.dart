@@ -73,10 +73,10 @@ class _BrandColors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
+    return const Wrap(
       spacing: SwarmSpacing.sm,
       runSpacing: SwarmSpacing.sm,
-      children: const [
+      children: [
         _ColorSwatch(color: SwarmColors.primary, label: 'Primary'),
         _ColorSwatch(color: SwarmColors.primaryLight, label: 'Primary Light'),
         _ColorSwatch(color: SwarmColors.primaryDark, label: 'Primary Dark'),
@@ -99,10 +99,10 @@ class _SemanticColors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
+    return const Wrap(
       spacing: SwarmSpacing.sm,
       runSpacing: SwarmSpacing.sm,
-      children: const [
+      children: [
         _ColorSwatch(color: SwarmColors.error, label: 'Error'),
         _ColorSwatch(color: SwarmColors.errorLight, label: 'Error Light'),
         _ColorSwatch(color: SwarmColors.success, label: 'Success'),
@@ -235,7 +235,6 @@ class _SpacingScale extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(
                 width: 80,

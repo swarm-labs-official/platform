@@ -24,8 +24,6 @@ class SwarmLoadingIndicator extends StatelessWidget {
   }) : _fullScreen = false;
 
   const SwarmLoadingIndicator._full({
-    this.size = 48,
-    this.strokeWidth = 4,
     this.color,
     this.label,
   }) : _fullScreen = true;

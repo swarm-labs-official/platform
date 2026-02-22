@@ -1,8 +1,7 @@
+import 'package:demo/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:swarm_core/swarm_core.dart';
 import 'package:swarm_theme/swarm_theme.dart';
-
-import 'screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +28,6 @@ class SwarmDemoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: SwarmTheme.light(),
       darkTheme: SwarmTheme.dark(),
-      themeMode: ThemeMode.system,
       home: const HomeScreen(),
     );
   }

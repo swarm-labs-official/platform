@@ -27,7 +27,7 @@ class AboutScreen extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
+                    gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
@@ -62,9 +62,9 @@ class AboutScreen extends StatelessWidget {
           ),
 
           // ── Info cards ────────────────────────────────────────────────────
-          _InfoSection(
+          const _InfoSection(
             title: 'Platform',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.flutter_dash,
                 label: 'Framework',
@@ -88,9 +88,9 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: SwarmSpacing.md),
-          _InfoSection(
+          const _InfoSection(
             title: 'Packages',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.palette_outlined,
                 label: 'swarm_theme',
@@ -110,9 +110,9 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: SwarmSpacing.md),
-          _InfoSection(
+          const _InfoSection(
             title: 'Team',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.architecture,
                 label: 'Vera',

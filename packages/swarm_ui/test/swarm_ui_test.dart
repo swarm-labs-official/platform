@@ -253,7 +253,7 @@ void main() {
 
     testWidgets('count badge truncates at maxCount', (tester) async {
       await tester.pumpWidget(
-        _wrap(const SwarmBadge(count: 150, maxCount: 99)),
+        _wrap(const SwarmBadge(count: 150)),
       );
       expect(find.text('99+'), findsOneWidget);
     });
