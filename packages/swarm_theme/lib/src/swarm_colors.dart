@@ -2,88 +2,132 @@ import 'package:flutter/material.dart';
 
 /// Swarm Platform color palette.
 ///
-/// Provides semantic colors (primary, secondary, error, success) and a full
-/// neutral scale from 50 (lightest) to 900 (darkest).
+/// ## Design rationale (Noa, Platform Designer)
+///
+/// **Primary — Electric Violet `#7C3AED`**
+/// Confident, modern, premium. Not corporate blue — violet has personality.
+/// Sits beautifully against warm neutrals and the amber accent.
+///
+/// **Secondary — Warm Amber `#F59E0B`**
+/// Energetic, optimistic, celebratory. Complements violet perfectly.
+/// Used for highlights, active indicators, and achievement moments.
+///
+/// **Neutrals — Warm-tinted, never cold grey**
+/// Cold greys (`#9E9E9E`) feel sterile and dated. Our neutrals carry a
+/// very slight warm (yellow-beige) tint, making surfaces feel inviting.
+///
+/// **Surfaces — Off-white and near-black**
+/// Background is `#F5F5EE` (light) and `#1A1A15` (dark). Never pure
+/// `#FFFFFF` or `#000000` — those extremes are harsh on the eye.
 abstract final class SwarmColors {
-  /// Primary brand color — violet family.
-  static const Color primary = Color(0xFF6C3AE8);
+  // ── Primary — Electric Violet ─────────────────────────────────────────────
 
-  /// Primary variant — lighter shade for surfaces.
-  static const Color primaryLight = Color(0xFF9B6BFF);
+  /// Primary brand colour — Electric Violet.
+  ///
+  /// The defining colour of the Swarm platform. Confident, modern, premium.
+  static const Color primary = Color(0xFF7C3AED);
 
-  /// Primary variant — darker shade for pressed states.
-  static const Color primaryDark = Color(0xFF4B1FC4);
+  /// Lighter violet for hover states, tinted backgrounds, and dark-mode primary.
+  static const Color primaryLight = Color(0xFFA78BFA);
 
-  /// Secondary brand color — cyan / teal.
-  static const Color secondary = Color(0xFF00BCD4);
+  /// Darker violet for pressed states and deep accents.
+  static const Color primaryDark = Color(0xFF5B21B6);
 
-  /// Secondary variant — lighter shade.
-  static const Color secondaryLight = Color(0xFF62EFFF);
+  /// Very light violet tint for primary container surfaces.
+  static const Color primaryContainer = Color(0xFFEDE9FE);
 
-  /// Secondary variant — darker shade.
-  static const Color secondaryDark = Color(0xFF008BA3);
+  // ── Secondary — Warm Amber ────────────────────────────────────────────────
 
-  /// Error / destructive action color — red family.
-  static const Color error = Color(0xFFE53935);
+  /// Secondary brand colour — Warm Amber.
+  ///
+  /// Energetic and celebratory. Used for achievement moments, active states,
+  /// and as a highlight accent alongside violet.
+  static const Color secondary = Color(0xFFF59E0B);
 
-  /// Error surface color.
-  static const Color errorLight = Color(0xFFFFCDD2);
+  /// Lighter amber for surfaces and tinted backgrounds.
+  static const Color secondaryLight = Color(0xFFFDE68A);
 
-  /// Success / positive action color — green family.
-  static const Color success = Color(0xFF43A047);
+  /// Darker amber for pressed states.
+  static const Color secondaryDark = Color(0xFFD97706);
 
-  /// Success surface color.
-  static const Color successLight = Color(0xFFC8E6C9);
+  /// Very light amber tint for secondary container surfaces.
+  static const Color secondaryContainer = Color(0xFFFEF3C7);
 
-  /// Warning color — amber family.
-  static const Color warning = Color(0xFFFB8C00);
+  // ── Semantic ──────────────────────────────────────────────────────────────
 
-  /// Warning surface color.
-  static const Color warningLight = Color(0xFFFFE0B2);
+  /// Success / positive state — Emerald.
+  static const Color success = Color(0xFF10B981);
 
-  // ── Neutral scale ──────────────────────────────────────────────────────────
+  /// Success surface tint.
+  static const Color successContainer = Color(0xFFD1FAE5);
 
-  /// Neutral 50 — near white.
-  static const Color neutral50 = Color(0xFFFAFAFA);
+  /// Error / destructive action — Red.
+  static const Color error = Color(0xFFEF4444);
 
-  /// Neutral 100.
-  static const Color neutral100 = Color(0xFFF5F5F5);
+  /// Error surface tint.
+  static const Color errorContainer = Color(0xFFFEE2E2);
 
-  /// Neutral 200.
-  static const Color neutral200 = Color(0xFFEEEEEE);
+  /// Warning / caution — matches [secondary] amber.
+  static const Color warning = Color(0xFFF59E0B);
 
-  /// Neutral 300.
-  static const Color neutral300 = Color(0xFFE0E0E0);
+  /// Warning surface tint.
+  static const Color warningContainer = Color(0xFFFEF3C7);
 
-  /// Neutral 400.
-  static const Color neutral400 = Color(0xFFBDBDBD);
+  /// Informational — Blue (used sparingly, only for informational contexts).
+  static const Color info = Color(0xFF3B82F6);
 
-  /// Neutral 500 — mid gray.
-  static const Color neutral500 = Color(0xFF9E9E9E);
+  /// Info surface tint.
+  static const Color infoContainer = Color(0xFFDBEAFE);
 
-  /// Neutral 600.
-  static const Color neutral600 = Color(0xFF757575);
+  // ── Warm Neutral Scale ────────────────────────────────────────────────────
+  //
+  // Unlike cold Material greys, these neutrals carry a very slight warm
+  // (yellow-beige) undertone that makes UI feel inviting rather than clinical.
 
-  /// Neutral 700.
-  static const Color neutral700 = Color(0xFF616161);
+  /// Neutral 50 — warm off-white. Used for input fills and subtle surfaces.
+  static const Color neutral50 = Color(0xFFFAFAF5);
 
-  /// Neutral 800.
-  static const Color neutral800 = Color(0xFF424242);
+  /// Neutral 100 — lightest warm background.
+  static const Color neutral100 = Color(0xFFF5F5EE);
 
-  /// Neutral 900 — near black.
-  static const Color neutral900 = Color(0xFF212121);
+  /// Neutral 200 — borders and dividers in light mode.
+  static const Color neutral200 = Color(0xFFE8E8DF);
 
-  // ── Surface / background ───────────────────────────────────────────────────
+  /// Neutral 300 — disabled borders and separators.
+  static const Color neutral300 = Color(0xFFD4D4C8);
 
-  /// Default light background.
-  static const Color backgroundLight = Color(0xFFF8F7FF);
+  /// Neutral 400 — placeholder text and empty state icons.
+  static const Color neutral400 = Color(0xFFA8A89A);
 
-  /// Default dark background.
-  static const Color backgroundDark = Color(0xFF121016);
+  /// Neutral 500 — secondary / muted text.
+  static const Color neutral500 = Color(0xFF78786C);
 
-  /// Light surface (cards, sheets).
-  static const Color surfaceLight = Color(0xFFFFFFFF);
+  /// Neutral 600 — supporting text (helper text, captions).
+  static const Color neutral600 = Color(0xFF5C5C52);
 
-  /// Dark surface (cards, sheets).
-  static const Color surfaceDark = Color(0xFF1E1A2E);
+  /// Neutral 700 — primary body text in light mode.
+  static const Color neutral700 = Color(0xFF3D3D35);
+
+  /// Neutral 800 — borders and dividers in dark mode. Dark surfaces.
+  static const Color neutral800 = Color(0xFF2A2A23);
+
+  /// Neutral 900 — near-black. Warmly tinted, never pure black.
+  static const Color neutral900 = Color(0xFF1A1A15);
+
+  // ── Surfaces ──────────────────────────────────────────────────────────────
+
+  /// Light mode page background — warm off-white, never pure white.
+  static const Color backgroundLight = Color(0xFFF5F5EE);
+
+  /// Dark mode page background — warm near-black, never pure black.
+  static const Color backgroundDark = Color(0xFF1A1A15);
+
+  /// Light mode surface (cards, sheets, inputs) — very slightly warm white.
+  static const Color surfaceLight = Color(0xFFFFFFFA);
+
+  /// Dark mode surface — clearly elevated above [backgroundDark].
+  static const Color surfaceDark = Color(0xFF2A2A23);
+
+  /// Dark mode elevated surface (modals, menus on top of surface).
+  static const Color surfaceElevatedDark = Color(0xFF383830);
 }
