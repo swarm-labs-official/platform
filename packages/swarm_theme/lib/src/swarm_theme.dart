@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:swarm_theme/swarm_theme.dart';
+
+import 'swarm_colors.dart';
+import 'swarm_radius.dart';
+import 'swarm_spacing.dart';
+import 'swarm_typography.dart';
 
 /// Swarm Platform theme factory.
 ///
