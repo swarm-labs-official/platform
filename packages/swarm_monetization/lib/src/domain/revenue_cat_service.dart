@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' as rc;
 import 'package:swarm_core/swarm_core.dart';
 
 import 'entitlement.dart';
 import 'premium_feature.dart';
 
-/// Thin wrapper around RevenueCat's [Purchases] SDK.
+/// Thin wrapper around RevenueCat's [rc.Purchases] SDK.
 ///
 /// Provides a typed, platform-agnostic API for initialising RevenueCat,
 /// fetching entitlements, and checking feature access.
@@ -44,11 +44,11 @@ abstract final class RevenueCatService {
     String? userId,
   }) async {
     final apiKey = Platform.isAndroid ? androidApiKey : iosApiKey;
-    await Purchases.setLogLevel(LogLevel.warn);
-    final config = PurchasesConfiguration(apiKey);
-    await Purchases.configure(config);
+    await rc.Purchases.setLogLevel(rc.LogLevel.warn);
+    final config = rc.PurchasesConfiguration(apiKey);
+    await rc.Purchases.configure(config);
     if (userId != null) {
-      await Purchases.logIn(userId);
+      await rc.Purchases.logIn(userId);
     }
     AppLogger.info(
       'RevenueCatService initialised'
@@ -59,12 +59,12 @@ abstract final class RevenueCatService {
 
   /// Returns all active [Entitlement]s for the current user.
   ///
-  /// Maps RevenueCat [CustomerInfo] to typed [Entitlement] objects.
+  /// Maps RevenueCat [rc.CustomerInfo] to typed [Entitlement] objects.
   /// Returns an empty list if the user has no active entitlements.
   static Future<Result<List<Entitlement>, AppException>>
       getEntitlements() async {
     try {
-      final info = await Purchases.getCustomerInfo();
+      final info = await rc.Purchases.getCustomerInfo();
       final entitlements =
           info.entitlements.active.values.map(_mapEntitlement).toList();
       AppLogger.debug(
@@ -110,7 +110,7 @@ abstract final class RevenueCatService {
   /// next user session.
   static Future<void> reset() async {
     try {
-      await Purchases.logOut();
+      await rc.Purchases.logOut();
       AppLogger.info('RevenueCatService reset', name: _tag);
     } on PlatformException catch (e) {
       AppLogger.warn(
@@ -121,21 +121,23 @@ abstract final class RevenueCatService {
     }
   }
 
-  static Entitlement _mapEntitlement(EntitlementInfo info) {
+  static Entitlement _mapEntitlement(rc.EntitlementInfo info) {
     return Entitlement(
       identifier: info.identifier,
       isActive: info.isActive,
       productIdentifier: info.productIdentifier,
-      expiresAt: info.expirationDate,
+      expiresAt: info.expirationDate != null
+          ? DateTime.tryParse(info.expirationDate!)
+          : null,
       willRenew: info.willRenew,
       periodType: _mapPeriodType(info.periodType),
     );
   }
 
-  static EntitlementPeriodType _mapPeriodType(PeriodType type) {
+  static EntitlementPeriodType _mapPeriodType(rc.PeriodType type) {
     return switch (type) {
-      PeriodType.trial => EntitlementPeriodType.trial,
-      PeriodType.intro => EntitlementPeriodType.intro,
+      rc.PeriodType.trial => EntitlementPeriodType.trial,
+      rc.PeriodType.intro => EntitlementPeriodType.intro,
       _ => EntitlementPeriodType.normal,
     };
   }
