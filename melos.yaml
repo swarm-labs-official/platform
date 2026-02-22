@@ -9,17 +9,21 @@ scripts:
     run: melos exec --dir-exists=test -- flutter test --coverage
     description: Run all tests with coverage
 
+  test:unit:
+    run: melos exec --dir-exists=test -- flutter test --coverage --tags=unit
+    description: Run unit tests only
+
   analyze:
     run: melos exec -- flutter analyze
     description: Analyze all packages
 
   format:
     run: melos exec -- dart format --set-exit-if-changed .
-    description: Check formatting
+    description: Check formatting across all packages
 
   format:fix:
     run: melos exec -- dart format .
-    description: Auto-fix formatting
+    description: Auto-fix formatting across all packages
 
   lint:
     run: melos run analyze
@@ -28,3 +32,11 @@ scripts:
   clean:
     run: melos exec -- flutter clean
     description: Clean all packages
+
+  outdated:
+    run: melos exec -- flutter pub outdated
+    description: Check for outdated dependencies in all packages
+
+  audit:
+    run: melos exec -- dart pub audit
+    description: Audit dependencies for known vulnerabilities
