@@ -1,19 +1,39 @@
 name: CD
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Two-stage deployment pipeline
+#
+# Stage 1 — Internal (automatic on every merge to main):
+#   Build AAB + IPA → Firebase App Distribution → notify team
+#
+# Stage 2 — Beta / Production (triggered by git tag):
+#   vX.Y.Z-beta.N  →  TestFlight (internal) + Play Store internal track
+#   vX.Y.Z         →  App Store phased rollout + Play Store staged rollout
+# ─────────────────────────────────────────────────────────────────────────────
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'          # Production: v1.2.3
+      - 'v[0-9]+.[0-9]+.[0-9]+-beta.*'    # Beta:       v1.2.3-beta.1
 
 env:
   FLUTTER_VERSION: '3.27.4'
+  # Build number comes from CI run number — never set manually.
+  BUILD_NUMBER: ${{ github.run_number }}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# STAGE 1 — Internal build (runs on every push to main)
+# ─────────────────────────────────────────────────────────────────────────────
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # Build Android AAB for release
-  # ---------------------------------------------------------------------------
-  build-android-release:
-    name: Build Android (AAB)
+  # ── Android internal ────────────────────────────────────────────────────────
+  build-android-internal:
+    name: '[Internal] Build Android AAB'
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
 
@@ -28,44 +48,40 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install dependencies
-        run: dart pub get
+      - run: dart pub get
+      - run: dart pub global activate melos
+      - run: dart pub global run melos bootstrap
 
-      - name: Install melos
-        run: dart pub global activate melos
-
-      - name: Bootstrap melos
-        run: dart pub global run melos bootstrap
-
-      # TODO: Decode and write keystore from secret
+      # TODO: Decode keystore from secret and write to disk
       # - name: Decode keystore
       #   env:
       #     KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-      #   run: |
-      #     echo "$KEYSTORE_BASE64" | base64 --decode > apps/demo/android/app/keystore.jks
+      #   run: echo "$KEYSTORE_BASE64" | base64 --decode > apps/demo/android/app/keystore.jks
 
-      # TODO: Build signed AAB
-      # - name: Build signed Android AAB
+      # TODO: Build signed AAB (replace with signed build when secrets are wired)
+      # - name: Build signed AAB
       #   env:
       #     KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       #     KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       #     STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-      #   run: flutter build appbundle --release \
-      #     --dart-define=KEY_ALIAS=$KEY_ALIAS \
-      #     --dart-define=KEY_PASSWORD=$KEY_PASSWORD \
-      #     --dart-define=STORE_PASSWORD=$STORE_PASSWORD
+      #   run: |
+      #     flutter build appbundle --release \
+      #       --build-number=${{ env.BUILD_NUMBER }} \
+      #       --dart-define=KEY_ALIAS=$KEY_ALIAS \
+      #       --dart-define=KEY_PASSWORD=$KEY_PASSWORD \
+      #       --dart-define=STORE_PASSWORD=$STORE_PASSWORD
       #   working-directory: apps/demo
 
-      - name: Build unsigned Android AAB (placeholder)
-        run: flutter build appbundle --release
+      - name: Build unsigned AAB (placeholder until signing secrets are wired)
+        run: flutter build appbundle --release --build-number=${{ env.BUILD_NUMBER }}
         working-directory: apps/demo
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: android-release-aab
+          name: android-internal-aab-${{ env.BUILD_NUMBER }}
           path: apps/demo/build/app/outputs/bundle/release/app-release.aab
-          retention-days: 7
+          retention-days: 14
 
       # TODO: Upload to Firebase App Distribution
       # - name: Upload to Firebase App Distribution
@@ -74,14 +90,14 @@ jobs:
       #     appId: ${{ secrets.FIREBASE_ANDROID_APP_ID }}
       #     serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
       #     groups: internal-testers
+      #     releaseNotes: "Build ${{ env.BUILD_NUMBER }} — ${{ github.sha }}"
       #     file: apps/demo/build/app/outputs/bundle/release/app-release.aab
 
-  # ---------------------------------------------------------------------------
-  # Build iOS IPA for release
-  # ---------------------------------------------------------------------------
-  build-ios-release:
-    name: Build iOS (IPA)
+  # ── iOS internal ─────────────────────────────────────────────────────────────
+  build-ios-internal:
+    name: '[Internal] Build iOS IPA'
     runs-on: macos-latest
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
 
@@ -91,75 +107,246 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install dependencies
-        run: dart pub get
+      - run: dart pub get
+      - run: dart pub global activate melos
+      - run: dart pub global run melos bootstrap
 
-      - name: Install melos
-        run: dart pub global activate melos
-
-      - name: Bootstrap melos
-        run: dart pub global run melos bootstrap
-
-      # TODO: Install Apple certificate and provisioning profile
+      # TODO: Install Apple distribution certificate
       # - name: Install certificate
       #   env:
       #     BUILD_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
       #     P12_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
       #     KEYCHAIN_PASSWORD: ${{ secrets.IOS_KEYCHAIN_PASSWORD }}
       #   run: |
-      #     # Import certificate to keychain — see Apple docs for full script
-      #     echo "TODO: import certificate"
+      #     # Full Apple certificate import script — see:
+      #     # https://docs.github.com/en/actions/use-cases-and-examples/deploying/installing-an-apple-certificate-on-macos-runners-for-xcode-development
+      #     CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
+      #     KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+      #     echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $CERTIFICATE_PATH
+      #     security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+      #     security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
+      #     security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+      #     security import $CERTIFICATE_PATH -P "$P12_PASSWORD" -A \
+      #       -t cert -f pkcs12 -k $KEYCHAIN_PATH
+      #     security list-keychain -d user -s $KEYCHAIN_PATH
+      #     security find-identity -v
 
       # TODO: Install provisioning profile
       # - name: Install provisioning profile
       #   env:
       #     PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
       #   run: |
+      #     PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
+      #     echo -n "$PROVISIONING_PROFILE_BASE64" | base64 --decode -o $PP_PATH
       #     mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-      #     echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/profile.mobileprovision
+      #     cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
 
-      - name: Build iOS (no codesign — placeholder)
-        run: flutter build ios --release --no-codesign
+      - name: Build iOS (no codesign — placeholder until signing secrets wired)
+        run: flutter build ios --release --no-codesign --build-number=${{ env.BUILD_NUMBER }}
         working-directory: apps/demo
 
-      # TODO: Archive and export IPA with xcodebuild
+      # TODO: Export IPA and upload to Firebase App Distribution
       # - name: Export IPA
       #   run: |
       #     xcodebuild -workspace apps/demo/ios/Runner.xcworkspace \
       #       -scheme Runner \
-      #       -archivePath build/Runner.xcarchive \
+      #       -archivePath $RUNNER_TEMP/Runner.xcarchive \
       #       archive
       #     xcodebuild -exportArchive \
-      #       -archivePath build/Runner.xcarchive \
-      #       -exportPath build/ios-ipa \
-      #       -exportOptionsPlist ios/ExportOptions.plist
-
-      # TODO: Upload to Firebase App Distribution
+      #       -archivePath $RUNNER_TEMP/Runner.xcarchive \
+      #       -exportPath $RUNNER_TEMP/ios-ipa \
+      #       -exportOptionsPlist apps/demo/ios/ExportOptions.plist
       # - name: Upload to Firebase App Distribution
       #   uses: wzieba/Firebase-Distribution-Github-Action@v1
       #   with:
       #     appId: ${{ secrets.FIREBASE_IOS_APP_ID }}
       #     serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
       #     groups: internal-testers
-      #     file: build/ios-ipa/Runner.ipa
+      #     releaseNotes: "Build ${{ env.BUILD_NUMBER }} — ${{ github.sha }}"
+      #     file: ${{ runner.temp }}/ios-ipa/Runner.ipa
 
-  # ---------------------------------------------------------------------------
-  # Required secrets (configure in repo Settings → Secrets and Variables → Actions):
-  #
-  # Android:
-  #   ANDROID_KEYSTORE_BASE64       — Base64-encoded .jks keystore
-  #   ANDROID_KEY_ALIAS             — Key alias in the keystore
-  #   ANDROID_KEY_PASSWORD          — Key password
-  #   ANDROID_STORE_PASSWORD        — Keystore password
-  #
-  # iOS:
-  #   IOS_CERTIFICATE_BASE64        — Base64-encoded .p12 distribution certificate
-  #   IOS_CERTIFICATE_PASSWORD      — .p12 password
-  #   IOS_KEYCHAIN_PASSWORD         — Temporary keychain password
-  #   IOS_PROVISIONING_PROFILE_BASE64 — Base64-encoded .mobileprovision
-  #
-  # Firebase:
-  #   FIREBASE_ANDROID_APP_ID       — Firebase Android App ID
-  #   FIREBASE_IOS_APP_ID           — Firebase iOS App ID
-  #   FIREBASE_SERVICE_ACCOUNT_JSON — Firebase service account credentials JSON
-  # ---------------------------------------------------------------------------
+  # ── Notify team ──────────────────────────────────────────────────────────────
+  notify-internal:
+    name: '[Internal] Notify team'
+    runs-on: ubuntu-latest
+    needs: [build-android-internal, build-ios-internal]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Notify team of internal build
+        run: |
+          echo "✅ Internal build ${{ env.BUILD_NUMBER }} ready"
+          echo "Commit: ${{ github.sha }}"
+          echo "Author: ${{ github.actor }}"
+          # TODO: Post to Slack/Discord via webhook
+          # curl -X POST "${{ secrets.SLACK_WEBHOOK_URL }}" \
+          #   -H 'Content-type: application/json' \
+          #   --data '{
+          #     "text": "🚀 Internal build *${{ env.BUILD_NUMBER }}* is live on Firebase App Distribution.\nCommit: ${{ github.sha }}\nBy: ${{ github.actor }}"
+          #   }'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# STAGE 2 — Beta / Production (triggered by git tag)
+# ─────────────────────────────────────────────────────────────────────────────
+
+  # ── Determine release type ──────────────────────────────────────────────────
+  release-context:
+    name: '[Release] Determine type'
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    outputs:
+      is_beta: ${{ steps.ctx.outputs.is_beta }}
+      is_prod: ${{ steps.ctx.outputs.is_prod }}
+      version: ${{ steps.ctx.outputs.version }}
+    steps:
+      - id: ctx
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          echo "version=${TAG}" >> "$GITHUB_OUTPUT"
+          if [[ "$TAG" == *"-beta"* ]]; then
+            echo "is_beta=true" >> "$GITHUB_OUTPUT"
+            echo "is_prod=false" >> "$GITHUB_OUTPUT"
+            echo "Release type: BETA ($TAG)"
+          else
+            echo "is_beta=false" >> "$GITHUB_OUTPUT"
+            echo "is_prod=true" >> "$GITHUB_OUTPUT"
+            echo "Release type: PRODUCTION ($TAG)"
+          fi
+
+  # ── Android release build ───────────────────────────────────────────────────
+  build-android-release:
+    name: '[Release] Android signed AAB'
+    runs-on: ubuntu-latest
+    needs: release-context
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart pub global activate melos
+      - run: dart pub global run melos bootstrap
+
+      # TODO: Wire signing secrets (see RELEASE_STRATEGY.md for exact steps)
+      - name: Build release AAB
+        run: |
+          flutter build appbundle --release \
+            --build-number=${{ env.BUILD_NUMBER }}
+        working-directory: apps/demo
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-aab-${{ needs.release-context.outputs.version }}
+          path: apps/demo/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 90
+
+      # TODO: Upload to Play Store internal track (beta) or production (prod)
+      # - name: Upload to Play Store
+      #   uses: r0adkll/upload-google-play@v1
+      #   with:
+      #     serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+      #     packageName: com.swarmlabs.demo
+      #     releaseFiles: apps/demo/build/app/outputs/bundle/release/app-release.aab
+      #     track: ${{ needs.release-context.outputs.is_beta == 'true' && 'internal' || 'production' }}
+      #     status: ${{ needs.release-context.outputs.is_prod == 'true' && 'inProgress' || 'completed' }}
+      #     userFraction: ${{ needs.release-context.outputs.is_prod == 'true' && '0.10' || '1.0' }}
+
+  # ── iOS release build ────────────────────────────────────────────────────────
+  build-ios-release:
+    name: '[Release] iOS signed IPA'
+    runs-on: macos-latest
+    needs: release-context
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart pub global activate melos
+      - run: dart pub global run melos bootstrap
+
+      # TODO: Install certificate + provisioning profile (same as internal, above)
+
+      - name: Build iOS release (no codesign — placeholder)
+        run: flutter build ios --release --no-codesign --build-number=${{ env.BUILD_NUMBER }}
+        working-directory: apps/demo
+
+      # TODO: Export IPA and submit to TestFlight
+      # - name: Submit to TestFlight
+      #   env:
+      #     APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      #     APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      #     APP_STORE_CONNECT_API_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      #   run: |
+      #     xcrun altool --upload-app \
+      #       --type ios \
+      #       --file "$RUNNER_TEMP/ios-ipa/Runner.ipa" \
+      #       --apiKey "$APP_STORE_CONNECT_API_KEY_ID" \
+      #       --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID"
+
+  # ── Create GitHub release ────────────────────────────────────────────────────
+  create-github-release:
+    name: '[Release] Create GitHub Release'
+    runs-on: ubuntu-latest
+    needs: [release-context, build-android-release, build-ios-release]
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Android AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-aab-${{ needs.release-context.outputs.version }}
+          path: ./release-artifacts/
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.release-context.outputs.version }}
+          name: ${{ needs.release-context.outputs.version }}
+          draft: false
+          prerelease: ${{ needs.release-context.outputs.is_beta == 'true' }}
+          generate_release_notes: true
+          files: ./release-artifacts/*
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Required secrets (Settings → Secrets and Variables → Actions):
+#
+# Android signing:
+#   ANDROID_KEYSTORE_BASE64       base64-encoded .jks keystore
+#   ANDROID_KEY_ALIAS             key alias
+#   ANDROID_KEY_PASSWORD          key password
+#   ANDROID_STORE_PASSWORD        keystore password
+#
+# iOS signing:
+#   IOS_CERTIFICATE_BASE64        base64-encoded .p12 distribution certificate
+#   IOS_CERTIFICATE_PASSWORD      .p12 export password
+#   IOS_KEYCHAIN_PASSWORD         temporary CI keychain password (any random string)
+#   IOS_PROVISIONING_PROFILE_BASE64   base64-encoded .mobileprovision
+#
+# App Store Connect (for TestFlight):
+#   ASC_KEY_ID                    App Store Connect API key ID
+#   ASC_ISSUER_ID                 App Store Connect issuer ID
+#   ASC_PRIVATE_KEY               App Store Connect private key (.p8 contents)
+#
+# Firebase (for App Distribution):
+#   FIREBASE_ANDROID_APP_ID       Firebase Android app ID (from project settings)
+#   FIREBASE_IOS_APP_ID           Firebase iOS app ID
+#   FIREBASE_SERVICE_ACCOUNT_JSON Firebase service account JSON
+#
+# Play Store:
+#   PLAY_STORE_SERVICE_ACCOUNT_JSON   Google Play service account JSON
+#
+# Notifications (optional):
+#   SLACK_WEBHOOK_URL             Slack incoming webhook URL
+# ─────────────────────────────────────────────────────────────────────────────
