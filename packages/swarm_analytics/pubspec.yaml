@@ -10,10 +10,10 @@ environment:
   flutter: '>=3.10.0 <4.0.0'
 
 dependencies:
-  flutter:
-    sdk: flutter
   firebase_analytics: ^11.4.4
   firebase_crashlytics: ^4.3.4
+  flutter:
+    sdk: flutter
   swarm_core:
     path: ../swarm_core
 
