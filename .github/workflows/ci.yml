@@ -84,7 +84,8 @@ jobs:
       - name: Bootstrap melos
         run: dart pub global run melos bootstrap
       - name: Run demo app tests
-        run: flutter test apps/demo/
+        working-directory: apps/demo
+        run: flutter test
 
   build-android:
     name: build-android

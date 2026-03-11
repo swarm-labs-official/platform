@@ -11,6 +11,9 @@
 /// ```
 library swarm_core;
 
+import 'package:swarm_core/swarm_core.dart'
+    show AppException, AppLogger, LocalStorage, Result;
+
 export 'src/app_exception.dart';
 export 'src/app_logger.dart';
 export 'src/local_storage.dart';

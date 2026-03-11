@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 
-import 'interceptors/auth_interceptor.dart';
-import 'interceptors/logging_interceptor.dart';
-import 'interceptors/retry_interceptor.dart';
+import 'package:swarm_network/src/interceptors/auth_interceptor.dart';
+import 'package:swarm_network/src/interceptors/logging_interceptor.dart';
+import 'package:swarm_network/src/interceptors/retry_interceptor.dart';
 
 /// Configuration for a [SwarmDioFactory]-created Dio client.
 class SwarmDioConfig {
@@ -88,7 +88,6 @@ abstract final class SwarmDioFactory {
           'Accept': 'application/json',
           ...config.defaultHeaders,
         },
-        responseType: ResponseType.json,
       ),
     );
 

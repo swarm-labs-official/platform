@@ -10,13 +10,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  shared_preferences: ^2.3.0
   swarm_core:
     path: ../../packages/swarm_core
   swarm_theme:
     path: ../../packages/swarm_theme
   swarm_ui:
     path: ../../packages/swarm_ui
-  shared_preferences: ^2.3.0
 
 dev_dependencies:
   flutter_test:

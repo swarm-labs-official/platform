@@ -1,9 +1,7 @@
+import 'package:demo/screens/about_screen.dart';
+import 'package:demo/screens/components_screen.dart';
+import 'package:demo/screens/theme_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:swarm_theme/swarm_theme.dart';
-
-import 'about_screen.dart';
-import 'components_screen.dart';
-import 'theme_screen.dart';
 
 /// Bottom-navigation host screen.
 ///

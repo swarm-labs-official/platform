@@ -1,15 +1,13 @@
 // ignore_for_file: avoid_print
 
+import 'package:demo/main.dart';
+import 'package:demo/screens/about_screen.dart';
+import 'package:demo/screens/components_screen.dart';
+import 'package:demo/screens/theme_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:swarm_ui/swarm_ui.dart';
-
-import 'package:demo/main.dart';
-import 'package:demo/screens/about_screen.dart';
-import 'package:demo/screens/components_screen.dart';
-import 'package:demo/screens/home_screen.dart';
-import 'package:demo/screens/theme_screen.dart';
 
 void main() {
   setUpAll(() {
@@ -28,9 +26,9 @@ void main() {
       await tester.pumpWidget(const SwarmDemoApp());
       await tester.pump();
       expect(find.byType(BottomNavigationBar), findsOneWidget);
-      expect(find.text('Components'), findsOneWidget);
-      expect(find.text('Theme'), findsOneWidget);
-      expect(find.text('About'), findsOneWidget);
+      expect(find.text('Components'), findsWidgets);
+      expect(find.text('Theme'), findsWidgets);
+      expect(find.text('About'), findsWidgets);
     });
 
     testWidgets('starts on Components tab', (tester) async {

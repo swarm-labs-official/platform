@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:swarm_theme/swarm_theme.dart';
+import 'package:swarm_ui/src/swarm_avatar.dart' show SwarmAvatar;
+import 'package:swarm_ui/swarm_ui.dart' show SwarmAvatar;
 
 /// Visual variant for [SwarmBadge].
 enum SwarmBadgeVariant {
@@ -52,7 +54,7 @@ class SwarmBadge extends StatelessWidget {
         maxCount = 0;
 
   /// Creates a solid status dot badge.
-  static SwarmBadge dot({Key? key, Color? color}) => SwarmBadge._dot(
+  factory SwarmBadge.dot({Key? key, Color? color}) => SwarmBadge._dot(
         key: key,
         dotColor: color ?? SwarmColors.success,
       );
@@ -62,6 +64,7 @@ class SwarmBadge extends StatelessWidget {
   /// [child] is the widget to badge (e.g. an icon or avatar).
   /// [badge] is the [SwarmBadge] to display.
   /// [offset] adjusts the badge position from the top-right corner.
+  // ignore: prefer_constructors_over_static_methods
   static Widget positioned({
     required Widget child,
     required SwarmBadge badge,
@@ -119,8 +122,7 @@ class SwarmBadge extends StatelessWidget {
       );
     }
 
-    final badgeColor =
-        color ?? Theme.of(context).colorScheme.primary;
+    final badgeColor = color ?? Theme.of(context).colorScheme.primary;
 
     return Container(
       constraints: const BoxConstraints(minWidth: 18, minHeight: 18),

@@ -63,12 +63,9 @@ class SwarmCard extends StatelessWidget {
 
   EdgeInsets get _contentPadding => switch (padding) {
         SwarmCardPadding.none => EdgeInsets.zero,
-        SwarmCardPadding.sm =>
-          const EdgeInsets.all(SwarmSpacing.sm),
-        SwarmCardPadding.md =>
-          const EdgeInsets.all(SwarmSpacing.md),
-        SwarmCardPadding.lg =>
-          const EdgeInsets.all(SwarmSpacing.lg),
+        SwarmCardPadding.sm => const EdgeInsets.all(SwarmSpacing.sm),
+        SwarmCardPadding.md => const EdgeInsets.all(SwarmSpacing.md),
+        SwarmCardPadding.lg => const EdgeInsets.all(SwarmSpacing.lg),
       };
 
   @override

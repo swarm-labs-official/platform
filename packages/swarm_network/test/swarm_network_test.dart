@@ -23,7 +23,7 @@ class _TestUser {
   const _TestUser({required this.id, required this.name});
   final String id;
   final String name;
-  static _TestUser fromJson(Map<String, dynamic> j) =>
+  factory _TestUser.fromJson(Map<String, dynamic> j) =>
       _TestUser(id: j['id'] as String, name: j['name'] as String);
 }
 
@@ -102,7 +102,7 @@ void main() {
   // ── NetworkExceptionMapper ─────────────────────────────────────────────────
 
   group('NetworkExceptionMapper', () {
-    DioException _makeDioError(
+    DioException makeDioError(
       DioExceptionType type, {
       int? statusCode,
       dynamic responseBody,
@@ -122,27 +122,27 @@ void main() {
     }
 
     test('connection timeout → NetworkException', () {
-      final err = _makeDioError(DioExceptionType.connectionTimeout);
+      final err = makeDioError(DioExceptionType.connectionTimeout);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<NetworkException>());
       expect(result.message, contains('timed out'));
     });
 
     test('receiveTimeout → NetworkException', () {
-      final err = _makeDioError(DioExceptionType.receiveTimeout);
+      final err = makeDioError(DioExceptionType.receiveTimeout);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<NetworkException>());
     });
 
     test('connectionError → NetworkException', () {
-      final err = _makeDioError(DioExceptionType.connectionError);
+      final err = makeDioError(DioExceptionType.connectionError);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<NetworkException>());
       expect(result.message, contains('connect'));
     });
 
     test('400 → ValidationException', () {
-      final err = _makeDioError(
+      final err = makeDioError(
         DioExceptionType.badResponse,
         statusCode: 400,
         responseBody: {'message': 'Bad input'},
@@ -153,25 +153,25 @@ void main() {
     });
 
     test('401 → UnauthorizedException', () {
-      final err = _makeDioError(DioExceptionType.badResponse, statusCode: 401);
+      final err = makeDioError(DioExceptionType.badResponse, statusCode: 401);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<UnauthorizedException>());
     });
 
     test('403 → UnauthorizedException', () {
-      final err = _makeDioError(DioExceptionType.badResponse, statusCode: 403);
+      final err = makeDioError(DioExceptionType.badResponse, statusCode: 403);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<UnauthorizedException>());
     });
 
     test('404 → NotFoundException', () {
-      final err = _makeDioError(DioExceptionType.badResponse, statusCode: 404);
+      final err = makeDioError(DioExceptionType.badResponse, statusCode: 404);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<NotFoundException>());
     });
 
     test('422 → ValidationException', () {
-      final err = _makeDioError(
+      final err = makeDioError(
         DioExceptionType.badResponse,
         statusCode: 422,
         responseBody: {'error': 'Email already in use'},
@@ -182,14 +182,14 @@ void main() {
     });
 
     test('500 → NetworkException with server error message', () {
-      final err = _makeDioError(DioExceptionType.badResponse, statusCode: 500);
+      final err = makeDioError(DioExceptionType.badResponse, statusCode: 500);
       final result = NetworkExceptionMapper.fromDioException(err);
       expect(result, isA<NetworkException>());
       expect(result.message, contains('server error'));
     });
 
     test('503 → NetworkException (5xx range)', () {
-      final err = _makeDioError(DioExceptionType.badResponse, statusCode: 503);
+      final err = makeDioError(DioExceptionType.badResponse, statusCode: 503);
       expect(
         NetworkExceptionMapper.fromDioException(err),
         isA<NetworkException>(),
@@ -207,7 +207,7 @@ void main() {
     });
 
     test('extracts message from { "detail": "..." } shape', () {
-      final err = _makeDioError(
+      final err = makeDioError(
         DioExceptionType.badResponse,
         statusCode: 400,
         responseBody: {'detail': 'Invalid payload'},
@@ -219,7 +219,7 @@ void main() {
     });
 
     test('falls back gracefully when body has no known keys', () {
-      final err = _makeDioError(
+      final err = makeDioError(
         DioExceptionType.badResponse,
         statusCode: 400,
         responseBody: {'code': 'ERR001'},
@@ -230,7 +230,7 @@ void main() {
     });
 
     test('cancelled request → NetworkException', () {
-      final err = _makeDioError(DioExceptionType.cancel);
+      final err = makeDioError(DioExceptionType.cancel);
       expect(
         NetworkExceptionMapper.fromDioException(err),
         isA<NetworkException>(),
@@ -242,8 +242,11 @@ void main() {
 
   group('SwarmBaseRepository.get', () {
     test('returns Ok with parsed entity on 200', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>(
+            '/users/1',
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -256,8 +259,11 @@ void main() {
     });
 
     test('returns Err on DioException', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenThrow(
+      when(() => mockDio.get<dynamic>(
+            '/users/1',
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenThrow(
         DioException(
           requestOptions: _opts('/users/1'),
           type: DioExceptionType.connectionError,
@@ -269,8 +275,11 @@ void main() {
     });
 
     test('returns Err when response is not a JSON object', () async {
-      when(() => mockDio.get<dynamic>('/users/1', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>(
+            '/users/1',
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -285,8 +294,11 @@ void main() {
 
   group('SwarmBaseRepository.getList', () {
     test('returns Ok with list on 200', () async {
-      when(() => mockDio.get<dynamic>('/users', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>(
+            '/users',
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 200,
@@ -303,8 +315,11 @@ void main() {
     });
 
     test('returns Err when body is not a list', () async {
-      when(() => mockDio.get<dynamic>('/users', queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.get<dynamic>(
+            '/users',
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 200,
@@ -317,8 +332,12 @@ void main() {
 
   group('SwarmBaseRepository.post', () {
     test('returns Ok with created entity', () async {
-      when(() => mockDio.post<dynamic>('/users', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.post<dynamic>(
+            '/users',
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users'),
           statusCode: 201,
@@ -333,8 +352,12 @@ void main() {
 
   group('SwarmBaseRepository.put', () {
     test('returns Ok with updated entity', () async {
-      when(() => mockDio.put<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.put<dynamic>(
+            '/users/1',
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 200,
@@ -349,8 +372,12 @@ void main() {
 
   group('SwarmBaseRepository.delete', () {
     test('returns Ok(null) on successful delete', () async {
-      when(() => mockDio.delete<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenAnswer(
+      when(() => mockDio.delete<dynamic>(
+            '/users/1',
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenAnswer(
         (_) async => Response<dynamic>(
           requestOptions: _opts('/users/1'),
           statusCode: 204,
@@ -361,8 +388,12 @@ void main() {
     });
 
     test('returns Err on delete DioException', () async {
-      when(() => mockDio.delete<dynamic>('/users/1', data: any(named: 'data'), queryParameters: any(named: 'queryParameters'), options: any(named: 'options')))
-          .thenThrow(
+      when(() => mockDio.delete<dynamic>(
+            '/users/1',
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            options: any(named: 'options'),
+          )).thenThrow(
         DioException(
           requestOptions: _opts('/users/1'),
           type: DioExceptionType.badResponse,

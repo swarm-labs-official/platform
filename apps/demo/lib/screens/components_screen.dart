@@ -114,17 +114,17 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                   prefixIcon: const Icon(Icons.lock_outline, size: 18),
                 ),
               ),
-              _DemoRow(
+              const _DemoRow(
                 label: 'Disabled',
-                child: const SwarmTextField(
+                child: SwarmTextField(
                   label: 'Disabled field',
                   hint: 'Cannot edit this',
                   enabled: false,
                 ),
               ),
-              _DemoRow(
+              const _DemoRow(
                 label: 'Error state',
-                child: const SwarmTextField(
+                child: SwarmTextField(
                   label: 'Card number',
                   hint: '1234 5678 9012 3456',
                   errorText: 'Card number is invalid',
@@ -136,9 +136,9 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
           _ComponentSection(
             title: 'SwarmCard',
             children: [
-              _DemoRow(
+              const _DemoRow(
                 label: 'Default',
-                child: const SwarmCard(
+                child: SwarmCard(
                   child: Text('Simple card with default padding'),
                 ),
               ),
@@ -252,12 +252,12 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                   }).toList(),
                 ),
               ),
-              _DemoRow(
+              const _DemoRow(
                 label: 'Initials fallback',
                 child: Wrap(
                   spacing: SwarmSpacing.md,
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  children: const [
+                  children: [
                     SwarmAvatar(name: 'Cole DevOps'),
                     SwarmAvatar(name: 'Finn'),
                     SwarmAvatar(name: 'Raye'),
@@ -266,9 +266,9 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                   ],
                 ),
               ),
-              _DemoRow(
+              const _DemoRow(
                 label: 'Broken image → fallback',
-                child: const SwarmAvatar(
+                child: SwarmAvatar(
                   imageUrl: 'https://example.com/nonexistent.jpg',
                   name: 'Broken Image',
                   size: SwarmAvatarSize.lg,
@@ -279,21 +279,21 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
           _ComponentSection(
             title: 'SwarmBadge',
             children: [
-              _DemoRow(
+              const _DemoRow(
                 label: 'Count variants',
                 child: Wrap(
                   spacing: SwarmSpacing.md,
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  children: const [
+                  children: [
                     SwarmBadge(count: 1),
                     SwarmBadge(count: 9),
                     SwarmBadge(count: 42),
-                    SwarmBadge(count: 100, maxCount: 99),
-                    SwarmBadge(count: 999, maxCount: 99),
+                    SwarmBadge(count: 100),
+                    SwarmBadge(count: 999),
                   ],
                 ),
               ),
-              _DemoRow(
+              const _DemoRow(
                 label: 'Dot status indicators',
                 child: Wrap(
                   spacing: SwarmSpacing.lg,
@@ -333,7 +333,7 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                       child: const SwarmAvatar(name: 'Cole DevOps'),
                     ),
                     SwarmBadge.positioned(
-                      badge: const SwarmBadge(count: 99, maxCount: 99),
+                      badge: const SwarmBadge(count: 99),
                       child: const Icon(Icons.notifications_outlined, size: 32),
                     ),
                   ],
@@ -344,13 +344,13 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
           _ComponentSection(
             title: 'SwarmEmptyState',
             children: [
-              _DemoRow(
+              const _DemoRow(
                 label: 'No action',
                 child: SwarmEmptyState(
                   icon: Icons.search_off,
                   title: 'No results found',
                   subtitle:
-                      'Try adjusting your search or filters to find what you\'re looking for.',
+                      "Try adjusting your search or filters to find what you're looking for.",
                 ),
               ),
               _DemoRow(
@@ -358,7 +358,7 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                 child: SwarmEmptyState(
                   icon: Icons.inbox_outlined,
                   title: 'Your inbox is empty',
-                  subtitle: 'When you receive messages, they\'ll appear here.',
+                  subtitle: "When you receive messages, they'll appear here.",
                   action: SwarmButton(
                     label: 'Compose message',
                     leadingIcon: const Icon(Icons.edit_outlined, size: 16),
@@ -368,12 +368,12 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
               ),
             ],
           ),
-          _ComponentSection(
+          const _ComponentSection(
             title: 'SwarmLoadingIndicator',
             children: [
               _DemoRow(
                 label: 'Inline',
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SwarmLoadingIndicator(),
@@ -386,7 +386,7 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
               ),
               _DemoRow(
                 label: 'With label',
-                child: const SwarmLoadingIndicator(
+                child: SwarmLoadingIndicator(
                   label: 'Fetching data…',
                 ),
               ),
@@ -413,7 +413,7 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
       runSpacing: SwarmSpacing.sm,
       children: [
         SwarmButton(label: 'Default', onPressed: () {}),
-        const SwarmButton(label: 'Disabled', onPressed: null),
+        const SwarmButton(label: 'Disabled'),
         SwarmButton(
           label: 'Loading',
           onPressed: _simulateLoading,
@@ -436,7 +436,6 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
         const SwarmButton(
           label: 'Disabled',
           variant: SwarmButtonVariant.secondary,
-          onPressed: null,
         ),
       ],
     );
@@ -456,7 +455,6 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
         const SwarmButton(
           label: 'Disabled',
           variant: SwarmButtonVariant.destructive,
-          onPressed: null,
         ),
       ],
     );
@@ -475,7 +473,6 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
         const SwarmButton(
           label: 'Disabled',
           variant: SwarmButtonVariant.ghost,
-          onPressed: null,
         ),
       ],
     );
@@ -506,15 +503,14 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
   }
 
   Widget _buildStateButtons() {
-    return Wrap(
+    return const Wrap(
       spacing: SwarmSpacing.sm,
       runSpacing: SwarmSpacing.sm,
       children: [
-        const SwarmButton(label: 'null onPressed', onPressed: null),
-        const SwarmButton(
+        SwarmButton(label: 'null onPressed'),
+        SwarmButton(
           label: 'disabled: true',
           disabled: true,
-          onPressed: null,
         ),
       ],
     );

@@ -27,7 +27,7 @@ class AboutScreen extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
+                    gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
@@ -62,9 +62,9 @@ class AboutScreen extends StatelessWidget {
           ),
 
           // ── Info cards ────────────────────────────────────────────────────
-          _InfoSection(
+          const _InfoSection(
             title: 'Platform',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.flutter_dash,
                 label: 'Framework',
@@ -88,9 +88,9 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: SwarmSpacing.md),
-          _InfoSection(
+          const _InfoSection(
             title: 'Packages',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.palette_outlined,
                 label: 'swarm_theme',
@@ -110,9 +110,9 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: SwarmSpacing.md),
-          _InfoSection(
+          const _InfoSection(
             title: 'Team',
-            items: const [
+            items: [
               _InfoItem(
                 icon: Icons.architecture,
                 label: 'Vera',
@@ -126,12 +126,14 @@ class AboutScreen extends StatelessWidget {
               _InfoItem(
                 icon: Icons.engineering,
                 label: 'Finn',
-                value: 'Software Engineer — swarm_theme, swarm_ui (buttons, inputs, cards)',
+                value:
+                    'Software Engineer — swarm_theme, swarm_ui (buttons, inputs, cards)',
               ),
               _InfoItem(
                 icon: Icons.engineering,
                 label: 'Raye',
-                value: 'Software Engineer — swarm_core, swarm_ui (avatar, badge, empty state)',
+                value:
+                    'Software Engineer — swarm_core, swarm_ui (avatar, badge, empty state)',
               ),
               _InfoItem(
                 icon: Icons.bug_report_outlined,
@@ -163,8 +165,7 @@ class AboutScreen extends StatelessWidget {
                   'All components are documented with dartdoc — see the pub '
                   'page or hover in your IDE.',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color:
-                            Theme.of(context).colorScheme.onSurfaceVariant,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                 ),
                 const SizedBox(height: SwarmSpacing.md),

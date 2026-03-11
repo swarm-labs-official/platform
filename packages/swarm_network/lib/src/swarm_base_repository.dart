@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:swarm_core/swarm_core.dart';
 
-import 'api_response.dart';
-import 'network_exception_mapper.dart';
+import 'package:swarm_network/src/api_response.dart';
+import 'package:swarm_network/src/network_exception_mapper.dart';
 
 /// Base class for all repository implementations that perform HTTP requests.
 ///
@@ -155,7 +155,9 @@ abstract class SwarmBaseRepository {
     } on DioException catch (e) {
       return Err(NetworkExceptionMapper.fromDioException(e));
     } catch (e) {
-      return Err(AppException('Unexpected error during DELETE $path', cause: e));
+      return Err(
+        AppException('Unexpected error during DELETE $path', cause: e),
+      );
     }
   }
 
